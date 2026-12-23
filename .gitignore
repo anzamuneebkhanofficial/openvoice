@@ -1,0 +1,16 @@
+**/node_modules/
+**/.next/
+**/out/
+**/coverage/
+**/dist/
+**/build/
+/web/openvoice/
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+*.log
+/.claude-audit/
+docs/security-audit-output/*.sarif
+docs/security-audit-output/*.cyclonedx.json

@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Public Opinions — OpenVoice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#111311',
+        'on-brand-primary': '#FFFFFF',
+        'brand-primary-hover': '#2A2E29',
+        'brand-accent': '#C8F031',
+        'on-brand-accent': '#111311',
+        'brand-dark': '#1A1F14',
+        'on-brand-dark': '#FFFFFF',
+        'agree': '#2F6B1F',
+        'on-agree': '#FFFFFF',
+        'agree-surface': '#EBF4E8',
+        'on-agree-surface': '#1E4614',
+        'disagree': '#B3383F',
+        'on-disagree': '#FFFFFF',
+        'disagree-surface': '#FBECEC',
+        'on-disagree-surface': '#7F2328',
+        'background': '#F6F7F2',
+        'on-background': '#111311',
+        'surface': '#FFFFFF',
+        'on-surface': '#111311',
+        'surface-secondary': '#ECEEE6',
+        'on-surface-secondary': '#111311',
+        'text-primary': '#111311',
+        'text-secondary': '#5F655C',
+        'border': '#E2E5DA',
+        'success': '#067647',
+        'on-success': '#FFFFFF',
+        'success-surface': '#ECFDF3',
+        'on-success-surface': '#055A36',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-surface': '#FEF3C7',
+        'on-warning-surface': '#78350F',
+        'danger': '#B42318',
+        'on-danger': '#FFFFFF',
+        'danger-surface': '#FEF2F2',
+        'on-danger-surface': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'space-20': '80px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-text-primary font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border">
+    <div class="max-w-6xl mx-auto h-full px-space-4 md:px-space-6 flex items-center justify-between gap-space-4">
+      <a href="../01-landing-page/LandingPage.html" class="inline-flex items-center gap-space-2">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18 4C10.268 4 4 9.82 4 17c0 3.49 1.482 6.66 3.896 8.995L6.5 31.5l5.95-2.18A14.66 14.66 0 0 0 18 30c7.732 0 14-5.82 14-13S25.732 4 18 4Z" stroke="#111311" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M14.5 13.5a5 5 0 0 1 0 7" stroke="#111311" stroke-width="2.4" stroke-linecap="round"></path>
+          <path d="M19 11a8.5 8.5 0 0 1 0 12" stroke="#2F6B1F" stroke-width="2.4" stroke-linecap="round"></path>
+          <circle cx="24" cy="17" r="2.2" fill="#C8F031" stroke="#111311" stroke-width="1.5"></circle>
+        </svg>
+        <span class="font-headline text-title-md text-text-primary">OpenVoice</span>
+      </a>
+
+      <form action="../09-search/SearchResults.html" class="hidden sm:flex items-center flex-1 max-w-md relative">
+        <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3" aria-hidden="true">search</span>
+        <input type="search" placeholder="Search opinions or @usernames" aria-label="Search opinions or usernames" class="w-full h-10 pl-10 pr-space-4 rounded-md bg-background border border-border text-body-sm text-text-primary placeholder:text-text-secondary focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none">
+      </form>
+
+      <div class="flex items-center gap-space-3">
+        <a href="../14-login/Login.html" class="inline-flex items-center justify-center h-10 px-space-4 rounded-md border border-border bg-surface text-text-primary font-label text-label-lg">Login</a>
+        <a href="../13-register/Registration.html" class="inline-flex items-center justify-center h-10 px-space-4 rounded-md bg-brand-primary text-on-brand-primary font-label text-label-lg">Create Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto w-full px-space-4 md:px-space-6 py-space-8 flex flex-col gap-space-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-4">
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-text-primary">Explore Public Opinions</h1>
+        <p class="font-body text-body-md text-text-secondary mt-space-1">Browse open discussions without an account. Sign in to vote, comment, or follow.</p>
+      </div>
+      <div class="flex items-center gap-space-2 bg-surface-secondary p-space-1 rounded-md self-start" role="tablist">
+        <button type="button" role="tab" aria-selected="true" onclick="switchExploreTab(&#39;trending&#39;, this)" class="px-space-4 py-space-2 rounded-sm bg-surface border border-border font-label text-label-md text-text-primary">Trending</button>
+        <button type="button" role="tab" aria-selected="false" onclick="switchExploreTab(&#39;latest&#39;, this)" class="px-space-4 py-space-2 rounded-sm font-label text-label-md text-text-secondary hover:text-text-primary">Latest</button>
+      </div>
+    </div>
+
+    <!-- Category Filters -->
+    <nav aria-label="Category filters" class="flex items-center gap-space-2 overflow-x-auto pb-space-1">
+      <a href="Explore.html" class="px-space-4 py-space-2 rounded-full bg-brand-primary text-on-brand-primary font-label text-label-md whitespace-nowrap">All Categories</a>
+      <a href="../10-category-feed/CategoryFeed.html" class="px-space-4 py-space-2 rounded-full bg-surface border border-border text-text-primary hover:bg-surface-secondary font-label text-label-md whitespace-nowrap">Public Services</a>
+      <a href="../10-category-feed/CategoryFeed.html" class="px-space-4 py-space-2 rounded-full bg-surface border border-border text-text-primary hover:bg-surface-secondary font-label text-label-md whitespace-nowrap">Technology</a>
+      <a href="../10-category-feed/CategoryFeed.html" class="px-space-4 py-space-2 rounded-full bg-surface border border-border text-text-primary hover:bg-surface-secondary font-label text-label-md whitespace-nowrap">Education</a>
+      <a href="../10-category-feed/CategoryFeed.html" class="px-space-4 py-space-2 rounded-full bg-surface border border-border text-text-primary hover:bg-surface-secondary font-label text-label-md whitespace-nowrap">Economy</a>
+      <a href="../10-category-feed/CategoryFeed.html" class="px-space-4 py-space-2 rounded-full bg-surface border border-border text-text-primary hover:bg-surface-secondary font-label text-label-md whitespace-nowrap">Society</a>
+      <a href="../10-category-feed/CategoryFeed.html" class="px-space-4 py-space-2 rounded-full bg-surface border border-border text-text-primary hover:bg-surface-secondary font-label text-label-md whitespace-nowrap">Environment</a>
+    </nav>
+
+    <!-- Featured Discussion -->
+    <section aria-label="Featured discussion" class="bg-surface border border-border rounded-xl p-space-6 md:p-space-8 flex flex-col gap-space-4">
+      <div class="flex items-center justify-between gap-space-3">
+        <div class="flex items-center gap-space-2">
+          <span class="px-space-3 py-space-1 rounded-full bg-brand-accent text-on-brand-accent font-label text-label-sm">Featured</span>
+          <span class="px-space-3 py-space-1 rounded-full bg-surface-secondary border border-border font-label text-label-sm text-text-primary">Public Services</span>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary">Dec 22, 2026</span>
+      </div>
+      <div class="flex items-center gap-space-3">
+        <a href="../12-public-profile/PublicProfile.html" class="w-9 h-9 rounded-full bg-brand-dark text-on-brand-dark flex items-center justify-center font-label text-label-md">CT</a>
+        <a href="../12-public-profile/PublicProfile.html" class="font-label text-label-lg text-text-primary hover:underline">@civic_transit</a>
+      </div>
+      <h2 class="font-headline text-headline-md text-text-primary">
+        <a href="../11-post-detail/PostDetail.html" class="hover:underline">Should public transport receive greater investment?</a>
+      </h2>
+      <p class="font-body text-body-md text-text-secondary max-w-prose">
+        Expanding reliable regional rail and bus corridors reduces urban congestion and lowers household commuting costs more effectively than widening highways.
+      </p>
+      <div class="flex flex-col gap-space-2 max-w-xl">
+        <div class="h-2.5 w-full rounded-full bg-disagree-surface overflow-hidden flex">
+          <div class="bg-agree h-full" style="width: 72%"></div>
+        </div>
+        <div class="flex items-center justify-between font-label text-label-sm tabular-nums">
+          <span class="text-agree">Agree 72% (360)</span>
+          <span class="text-text-secondary">500 votes (Sample)</span>
+          <span class="text-disagree">Disagree 28% (140)</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-space-3 border-t border-border">
+        <div class="flex items-center gap-space-2">
+          <a href="../14-login/Login.html" class="inline-flex items-center gap-space-1 h-9 px-space-3 rounded-sm border border-border bg-surface hover:bg-agree-surface font-label text-label-md text-text-primary">
+            <span class="material-symbols-outlined text-[16px] text-agree" aria-hidden="true">thumb_up</span>
+            <span>Agree</span>
+          </a>
+          <a href="../14-login/Login.html" class="inline-flex items-center gap-space-1 h-9 px-space-3 rounded-sm border border-border bg-surface hover:bg-disagree-surface font-label text-label-md text-text-primary">
+            <span class="material-symbols-outlined text-[16px] text-disagree" aria-hidden="true">thumb_down</span>
+            <span>Disagree</span>
+          </a>
+        </div>
+        <a href="../11-post-detail/PostDetail.html" class="inline-flex items-center gap-space-2 font-label text-label-lg text-text-primary hover:underline">
+          <span>View discussion (48 comments)</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Public Post Cards Grid -->
+    <section aria-label="Public opinions list" class="grid grid-cols-1 md:grid-cols-2 gap-space-6">
+      <article class="bg-surface border border-border rounded-lg p-space-6 flex flex-col justify-between gap-space-4">
+        <div class="flex flex-col gap-space-3">
+          <div class="flex items-center justify-between">
+            <a href="../12-public-profile/PublicProfile.html" class="flex items-center gap-space-2">
+              <span class="w-8 h-8 rounded-full bg-surface-secondary border border-border flex items-center justify-center font-label text-label-sm">NR</span>
+              <span class="font-label text-label-md text-text-primary">@nordic_reader</span>
+            </a>
+            <span class="px-space-3 py-space-1 rounded-full bg-surface-secondary font-label text-label-sm text-text-primary">Technology</span>
+          </div>
+          <h3 class="font-title text-title-md text-text-primary"><a href="../11-post-detail/PostDetail.html" class="hover:underline">Should schools ban smartphones during instructional hours?</a></h3>
+          <p class="font-body text-body-sm text-text-secondary">Shared classroom focus improves markedly when devices stay in lockers until dismissal.</p>
+        </div>
+        <div class="flex flex-col gap-space-3">
+          <div class="h-2 w-full rounded-full bg-disagree-surface overflow-hidden"><div class="bg-agree h-full" style="width: 64%"></div></div>
+          <div class="flex items-center justify-between font-label text-label-sm tabular-nums">
+            <span class="text-agree">Agree 64%</span>
+            <span class="text-text-secondary">312 votes · 29 comments</span>
+            <span class="text-disagree">Disagree 36%</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-surface border border-border rounded-lg p-space-6 flex flex-col justify-between gap-space-4">
+        <div class="flex flex-col gap-space-3">
+          <div class="flex items-center justify-between">
+            <a href="../12-public-profile/PublicProfile.html" class="flex items-center gap-space-2">
+              <span class="w-8 h-8 rounded-full bg-surface-secondary border border-border flex items-center justify-center font-label text-label-sm">UP</span>
+              <span class="font-label text-label-md text-text-primary">@urban_planner_k</span>
+            </a>
+            <span class="px-space-3 py-space-1 rounded-full bg-surface-secondary font-label text-label-sm text-text-primary">Environment</span>
+          </div>
+          <h3 class="font-title text-title-md text-text-primary"><a href="../11-post-detail/PostDetail.html" class="hover:underline">Is congestion pricing fair without rural transit alternatives?</a></h3>
+          <p class="font-body text-body-sm text-text-secondary">City-center charges only work equitably when outer-ring park-and-ride rail options exist first.</p>
+        </div>
+        <div class="flex flex-col gap-space-3">
+          <div class="h-2 w-full rounded-full bg-disagree-surface overflow-hidden"><div class="bg-agree h-full" style="width: 58%"></div></div>
+          <div class="flex items-center justify-between font-label text-label-sm tabular-nums">
+            <span class="text-agree">Agree 58%</span>
+            <span class="text-text-secondary">240 votes · 34 comments</span>
+            <span class="text-disagree">Disagree 42%</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    function switchExploreTab(tab, el) {
+      document.querySelectorAll('[role="tab"]').forEach(btn => {
+        btn.setAttribute('aria-selected', 'false');
+        btn.className = 'px-space-4 py-space-2 rounded-sm font-label text-label-md text-text-secondary hover:text-text-primary';
+      });
+      el.setAttribute('aria-selected', 'true');
+      el.className = 'px-space-4 py-space-2 rounded-sm bg-surface border border-border font-label text-label-md text-text-primary';
+    }
+  </script>
+
+
+</body></html>

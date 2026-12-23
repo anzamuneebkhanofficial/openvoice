@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account — OpenVoice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#111311',
+        'on-brand-primary': '#FFFFFF',
+        'brand-primary-hover': '#2A2E29',
+        'brand-accent': '#C8F031',
+        'on-brand-accent': '#111311',
+        'brand-dark': '#1A1F14',
+        'on-brand-dark': '#FFFFFF',
+        'agree': '#2F6B1F',
+        'on-agree': '#FFFFFF',
+        'agree-surface': '#EBF4E8',
+        'on-agree-surface': '#1E4614',
+        'disagree': '#B3383F',
+        'on-disagree': '#FFFFFF',
+        'disagree-surface': '#FBECEC',
+        'on-disagree-surface': '#7F2328',
+        'background': '#F6F7F2',
+        'on-background': '#111311',
+        'surface': '#FFFFFF',
+        'on-surface': '#111311',
+        'surface-secondary': '#ECEEE6',
+        'on-surface-secondary': '#111311',
+        'text-primary': '#111311',
+        'text-secondary': '#5F655C',
+        'border': '#E2E5DA',
+        'success': '#067647',
+        'on-success': '#FFFFFF',
+        'success-surface': '#ECFDF3',
+        'on-success-surface': '#055A36',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-surface': '#FEF3C7',
+        'on-warning-surface': '#78350F',
+        'danger': '#B42318',
+        'on-danger': '#FFFFFF',
+        'danger-surface': '#FEF2F2',
+        'on-danger-surface': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'space-20': '80px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text-primary font-body min-h-[1024px] flex flex-col justify-center p-space-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <main class="w-full max-w-lg mx-auto bg-surface border border-danger rounded-xl p-space-6 md:p-space-8 flex flex-col gap-space-6">
+    <header class="flex flex-col gap-space-2">
+      <a href="../23-account-settings/AccountSettings.html" class="font-label text-label-md text-text-secondary hover:text-text-primary">← Back to Account Settings</a>
+      <h1 class="font-headline text-headline-md text-danger">Delete Your OpenVoice Account</h1>
+      <p class="font-body text-body-md text-text-secondary">This action is permanent and cannot be undone.</p>
+    </header>
+
+    <ul class="flex flex-col gap-space-3 bg-danger-surface border border-danger rounded-lg p-space-5 font-body text-body-sm text-on-danger-surface">
+      <li>• All active sessions are immediately revoked.</li>
+      <li>• Your pseudonymous username and credentials are permanently removed.</li>
+      <li>• Recovery codes cannot restore a deleted account.</li>
+      <li>• Published posts and comments are removed or dissociated per the Privacy Policy.</li>
+    </ul>
+
+    <form action="../01-landing-page/LandingPage.html" class="flex flex-col gap-space-4">
+      <label class="flex flex-col gap-space-2">
+        <span class="font-label text-label-md text-text-primary">Type <strong>DELETE</strong> to confirm</span>
+        <input type="text" required pattern="DELETE" placeholder="DELETE" class="h-11 px-space-4 rounded-md bg-background border border-border text-body-md text-text-primary">
+      </label>
+
+      <div class="flex items-center justify-end gap-space-3 pt-space-2 border-t border-border">
+        <a href="../23-account-settings/AccountSettings.html" class="h-11 px-space-5 inline-flex items-center rounded-md border border-border bg-surface font-label text-label-lg text-text-primary">Cancel</a>
+        <button type="submit" class="h-11 px-space-5 rounded-md bg-danger text-on-danger font-label text-label-lg cursor-pointer">Permanently Delete Account</button>
+      </div>
+    </form>
+  </main>
+
+
+</body></html>

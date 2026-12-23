@@ -1,0 +1,230 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum VoteValue {
+  AGREE
+  DISAGREE
+}
+
+enum FollowStatus {
+  FOLLOWING
+  PENDING
+}
+
+enum ReportTargetType {
+  POST
+  COMMENT
+}
+
+enum ReportStatus {
+  OPEN
+  REVIEWED
+  DISMISSED
+}
+
+enum NotificationType {
+  NEW_FOLLOWER
+  FOLLOW_REQUEST
+  FOLLOW_ACCEPTED
+  COMMENT
+  REPLY
+  MODERATION
+  SECURITY
+}
+
+model User {
+  id                     String    @id @default(cuid())
+  username               String    @unique
+  passwordHash           String
+  displayName            String    @default("")
+  bio                    String    @default("")
+  avatarSeed             String
+  followApprovalRequired Boolean   @default(false)
+  isDeleted              Boolean   @default(false)
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  sessions               Session[]
+  recoveryCodes          RecoveryCode[]
+  posts                  Post[]
+  comments               Comment[]
+  votes                  Vote[]
+  following              Follow[]       @relation("FollowerRelation")
+  followers              Follow[]       @relation("FollowingRelation")
+  notifications          Notification[] @relation("NotificationRecipient")
+  actedNotifications     Notification[] @relation("NotificationActor")
+  blocksInitiated        Block[]        @relation("BlockerRelation")
+  blocksReceived         Block[]        @relation("BlockedRelation")
+  reports                Report[]
+
+  @@index([isDeleted, createdAt])
+}
+
+model Session {
+  id               String    @id @default(cuid())
+  userId           String
+  sessionTokenHash String    @unique
+  label            String    @default("Web Session")
+  createdAt        DateTime  @default(now())
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  lastSeenAt       DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt, expiresAt])
+}
+
+model RecoveryCode {
+  id        String    @id @default(cuid())
+  userId    String
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, usedAt])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String
+  icon        String   @default("tag")
+  createdAt   DateTime @default(now())
+
+  posts Post[]
+}
+
+model Post {
+  id            String    @id @default(cuid())
+  authorId      String
+  title         String
+  content       String
+  categoryId    String
+  language      String    @default("en")
+  agreeCount    Int       @default(0)
+  disagreeCount Int       @default(0)
+  commentCount  Int       @default(0)
+  featured      Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  author        User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  category      Category       @relation(fields: [categoryId], references: [id])
+  comments      Comment[]
+  votes         Vote[]
+  notifications Notification[]
+
+  @@index([deletedAt, createdAt])
+  @@index([categoryId, deletedAt, createdAt])
+  @@index([authorId, deletedAt, createdAt])
+}
+
+model Comment {
+  id        String    @id @default(cuid())
+  postId    String
+  authorId  String
+  parentId  String?
+  content   String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  post          Post           @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author        User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parent        Comment?       @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies       Comment[]      @relation("CommentReplies")
+  notifications Notification[]
+
+  @@index([postId, deletedAt, createdAt])
+  @@index([parentId])
+}
+
+model Vote {
+  id        String    @id @default(cuid())
+  postId    String
+  userId    String
+  value     VoteValue
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId])
+  @@index([postId])
+}
+
+model Follow {
+  id          String       @id @default(cuid())
+  followerId  String
+  followingId String
+  status      FollowStatus @default(FOLLOWING)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  follower  User @relation("FollowerRelation", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("FollowingRelation", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+  @@index([followerId, status])
+  @@index([followingId, status])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  type      NotificationType
+  actorId   String?
+  postId    String?
+  commentId String?
+  requestId String?
+  message   String
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user    User     @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  actor   User?    @relation("NotificationActor", fields: [actorId], references: [id], onDelete: Cascade)
+  post    Post?    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  comment Comment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+model Block {
+  id        String   @id @default(cuid())
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+
+  blocker User @relation("BlockerRelation", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("BlockedRelation", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, blockedId])
+  @@index([blockerId])
+}
+
+model Report {
+  id         String           @id @default(cuid())
+  reporterId String?
+  targetType ReportTargetType
+  targetId   String
+  reason     String
+  details    String           @default("")
+  status     ReportStatus     @default(OPEN)
+  createdAt  DateTime         @default(now())
+
+  reporter User? @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@index([targetType, targetId])
+  @@index([status, createdAt])
+}
