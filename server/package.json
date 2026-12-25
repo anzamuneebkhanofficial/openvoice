@@ -7,10 +7,14 @@
     "test": "node --test",
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
+    "predev": "npm run prisma:generate",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
+    "prisma:migrate:deploy": "prisma migrate deploy",
     "prisma:seed": "prisma db seed",
-    "db:dev": "prisma migrate dev && prisma generate && prisma db seed"
+    "db:dev": "prisma migrate dev && prisma generate && prisma db seed",
+    "build": "npm run prisma:generate && npm run prisma:migrate:deploy && npm run prisma:seed",
+    "vercel-build": "npm run prisma:generate && npm run prisma:migrate:deploy && npm run prisma:seed"
   },
   "keywords": [],
   "author": "",
@@ -30,5 +34,13 @@
   },
   "devDependencies": {
     "prisma": "^7.10.1"
+  },
+  "overrides": {
+    "prisma": {
+      "@prisma/config": {
+        "effect": "3.22.1"
+      },
+      "mysql2": "3.25.0"
+    }
   }
 }
